@@ -9,6 +9,7 @@ interface Product {
   price: number;
   description: string;
   in_stock: boolean;
+  stock_quantity?: number;
   category?: {
     id: number;
     name: string;
@@ -39,7 +40,7 @@ export const ProductCard = ({ product, onAddToCart, onToggleWishlist, onProductC
           alt={product.name}
           className="w-full h-full object-cover"
         />
-        {!product.in_stock && (
+        {(!product.in_stock || (product.stock_quantity !== undefined && product.stock_quantity === 0)) && (
           <Badge className="absolute top-2 left-2" variant="destructive">
             Out of Stock
           </Badge>
@@ -77,7 +78,7 @@ export const ProductCard = ({ product, onAddToCart, onToggleWishlist, onProductC
             <Button
               size="sm"
               onClick={() => onAddToCart?.(product)}
-              disabled={!product.in_stock}
+              disabled={!product.in_stock || (product.stock_quantity !== undefined && product.stock_quantity === 0)}
             >
               <ShoppingCart className="h-4 w-4 mr-1" />
               Add

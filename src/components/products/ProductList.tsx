@@ -13,6 +13,7 @@ interface Product {
   price: number;
   description: string;
   in_stock: boolean;
+  stock_quantity?: number;
   category?: {
     id: number;
     name: string;

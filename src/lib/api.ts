@@ -129,6 +129,148 @@ class ApiClient {
     }
   }
 
+  async getProduct(productId: number) {
+    try {
+      return await this.request(`/products/${productId}`);
+    } catch (error) {
+      // Return mock product for testing
+      console.warn('API not available, returning mock product');
+      const mockProducts = [
+        {
+          id: 1,
+          name: 'Wireless Headphones',
+          price: 2999,
+          description: 'High-quality wireless headphones with noise cancellation',
+          in_stock: true,
+          stock_quantity: 10,
+          sku: 'WH-001',
+          category: { id: 1, name: 'Electronics' },
+          product_variants: [
+            {
+              id: 1,
+              name: 'Color',
+              value: 'Black',
+              price_modifier: 0,
+              stock_quantity: 5
+            },
+            {
+              id: 2,
+              name: 'Color',
+              value: 'White',
+              price_modifier: 500,
+              stock_quantity: 5
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Cotton T-Shirt',
+          price: 1999,
+          description: 'Comfortable cotton t-shirt available in multiple colors',
+          in_stock: true,
+          stock_quantity: 25,
+          sku: 'CTS-002',
+          category: { id: 2, name: 'Clothing' },
+          product_variants: [
+            {
+              id: 3,
+              name: 'Size',
+              value: 'Small',
+              price_modifier: 0,
+              stock_quantity: 8
+            },
+            {
+              id: 4,
+              name: 'Size',
+              value: 'Medium',
+              price_modifier: 0,
+              stock_quantity: 10
+            },
+            {
+              id: 5,
+              name: 'Size',
+              value: 'Large',
+              price_modifier: 0,
+              stock_quantity: 7
+            }
+          ]
+        },
+        {
+          id: 3,
+          name: 'JavaScript Guide',
+          price: 3499,
+          description: 'Complete guide to modern JavaScript development',
+          in_stock: true,
+          stock_quantity: 15,
+          sku: 'JSG-003',
+          category: { id: 3, name: 'Books' },
+          product_variants: []
+        },
+        {
+          id: 4,
+          name: 'Garden Tools Set',
+          price: 4999,
+          description: 'Professional gardening tools for home gardeners',
+          in_stock: true,
+          stock_quantity: 8,
+          sku: 'GTS-004',
+          category: { id: 4, name: 'Home & Garden' },
+          product_variants: []
+        },
+        {
+          id: 5,
+          name: 'Running Shoes',
+          price: 7999,
+          description: 'Lightweight running shoes for athletes',
+          in_stock: true,
+          stock_quantity: 12,
+          sku: 'RS-005',
+          category: { id: 5, name: 'Sports' },
+          product_variants: [
+            {
+              id: 6,
+              name: 'Size',
+              value: '8',
+              price_modifier: 0,
+              stock_quantity: 3
+            },
+            {
+              id: 7,
+              name: 'Size',
+              value: '9',
+              price_modifier: 0,
+              stock_quantity: 4
+            },
+            {
+              id: 8,
+              name: 'Size',
+              value: '10',
+              price_modifier: 0,
+              stock_quantity: 5
+            }
+          ]
+        },
+        {
+          id: 6,
+          name: 'Designer Sunglasses',
+          price: 12999,
+          description: 'Premium designer sunglasses with UV protection',
+          in_stock: true,
+          stock_quantity: 6,
+          sku: 'DS-006',
+          category: { id: 1, name: 'Electronics' },
+          product_variants: []
+        }
+      ];
+      
+      const product = mockProducts.find(p => p.id === productId);
+      if (!product) {
+        throw new Error('Product not found');
+      }
+      return product;
+    }
+  }
+
   async getCategories() {
     try {
       return await this.request('/categories');

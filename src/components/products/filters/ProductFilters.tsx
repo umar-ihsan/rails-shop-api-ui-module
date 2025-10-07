@@ -120,7 +120,7 @@ export const ProductFiltersComponent = ({
               <Label className="text-xs text-muted-foreground">Max Price</Label>
               <Input
                 type="number"
-                placeholder="500"
+                placeholder="2500"
                 value={filters.maxPrice / 100}
                 onChange={(e) => {
                   const value = Math.max(0, Number(e.target.value) * 100);
@@ -145,13 +145,13 @@ export const ProductFiltersComponent = ({
             Availability
           </Label>
           <Button
-            variant={filters.inStock ? "default" : "outline"}
+            variant={filters.inStock ? "outline" : "outline"}
             size="sm"
             onClick={() => handleStockFilterChange(!filters.inStock)}
             className="w-full justify-start"
           >
             <Package className="h-4 w-4 mr-2" />
-            {filters.inStock ? 'In Stock Only' : 'Show All Items'}
+            {filters.inStock ? 'Show All Items' : 'In Stock Only'}
           </Button>
         </div>
 
